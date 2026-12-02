@@ -68,7 +68,7 @@ export default function HeroSction() {
 
             {/* Badge */}
             <motion.div {...fadeUp(0.1)} className="mb-6">
-              <span className="inline-flex items-center gap-2 text-xs font-[400] tracking-widest uppercase text-white/50 border border-white/10 rounded-full px-4 py-1.5">
+              <span className="inline-flex items-center gap-2 text-xs font-[400] tracking-widest uppercase text-white border border-white rounded-full px-4 py-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#c8f244] animate-pulse" />
                 Dubai's Leading Digital Agency
               </span>
@@ -123,13 +123,13 @@ export default function HeroSction() {
         >
           {/* Left: description + scroll */}
           <div className="flex flex-col gap-5 max-w-lg">
-            <p className="text-white/45 text-[13px] leading-relaxed">
+            <p className="text-white text-[13px] leading-relaxed">
               MH Social is a full-service digital marketing agency in Dubai helping ambitious brands across the UAE and GCC generate leads, increase sales, and build identities customers remember. From high-performance Meta and Google Ads to SEO, branding, and web development — we turn attention into revenue.
 
             </p>
             <a
               href="#scroll-to-about"
-              className="group inline-flex items-center gap-2 text-white/50 hover:text-white text-xs font-medium tracking-wide uppercase transition-colors duration-300"
+              className="group inline-flex items-center gap-2 text-white hover:text-white/80 text-xs font-medium tracking-wide uppercase transition-colors duration-300"
             >
               <MoveDown
                 size={14}
@@ -141,19 +141,19 @@ export default function HeroSction() {
 
           {/* Right: client logos strip */}
           <div className="flex flex-col items-start sm:items-end gap-3">
-            <p className="text-white/100 text-xs tracking-wide">
-              Join over <span className="text-white/70 font-semibold">500+</span>{" "}
+            <p className="text-white text-xs tracking-wide">
+              Join over <span className="text-white font-semibold">500+</span>{" "}
               brands growing with MH Social.
             </p>
             <div className="flex items-center gap-4 sm:gap-6">
               {clients.map((c) => (
                 <div
                   key={c.name}
-                  className="flex items-center gap-2 text-white/50 hover:text-white/80 transition-colors text-xs font-medium"
+                  className="flex items-center gap-2 text-white hover:text-white/80 transition-colors text-xs font-medium"
                 >
                   {/* Generic icon ring */}
-                  <span className="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center bg-white/5">
-                    <span className="w-2 h-2 rounded-full bg-white/40" />
+                  <span className="w-6 h-6 rounded-full border border-white flex items-center justify-center bg-white/10">
+                    <span className="w-2 h-2 rounded-full bg-white" />
                   </span>
                   {c.name}
                 </div>

@@ -66,7 +66,11 @@ const clients = [
   // { id: 44, name: "Guided Dubai", image: "/client/guideddubai.png" },
   // { id: 45, name: "MBP", image: "/client/mbp.png" },
   // { id: 46, name: "Momtaz Trauma", image: "/client/momtaz_trauma.png" },
-  { id: 47, name: "Northern Workforce", image: "/client/northernworkforce.png" },
+  {
+    id: 47,
+    name: "Northern Workforce",
+    image: "/client/northernworkforce.png",
+  },
   { id: 48, name: "Studio 19th", image: "/client/studio19thbd.jpg" },
   // { id: 49, name: "Tamnbd", image: "/client/tamnbd.png" },
   // { id: 50, name: "Xside21", image: "/client/xside21.png" },
@@ -75,11 +79,23 @@ const clients = [
   { id: 53, name: "CSQE", image: "/client/csqe.webp" },
   { id: 54, name: "Sherpa Power", image: "/client/logo_color.svg" },
   // { id: 55, name: "Innovate Spring", image: "/client/Innovate_Spring.png" },
+  {
+    id: 56,
+    name: "Moonflower Tailoring",
+    image: "/client/moonflowertailoring.png",
+  },
+  { id: 57, name: "CDB Contracting LLC", image: "/client/cdbblack.png" },
+  {
+    id: 58,
+    name: "Splash Men Salon",
+    image: "/client/splash-men-salon-logo.jpeg",
+  },
+  { id: 59, name: "Jameela Homes Spa", image: "/client/jamela.png" },
 ];
 
 function Client_list() {
   const [showAll, setShowAll] = useState(false);
-  const visibleClients = showAll ? clients : clients.slice(0,30);
+  const visibleClients = showAll ? clients : clients.slice(0, 30);
 
   return (
     <div className="global-container mx-auto py-32 px-6">
