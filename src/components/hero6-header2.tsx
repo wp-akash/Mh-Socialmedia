@@ -11,10 +11,6 @@ import {
   Target,
   Search,
   Share2,
-  FileText,
-  Mail,
-  Building,
-  History,
 } from "lucide-react";
 import React from "react";
 import { cn } from "@/lib/utils";
@@ -73,8 +69,7 @@ const menuItems: MenuItem[] = [
             href: "/services/web-development",
             icon: <Layout className="w-4 h-4 text-primary" />,
             description: "Modern websites tailored to your needs",
-          }
-
+          },
         ],
       },
       {
@@ -92,19 +87,12 @@ const menuItems: MenuItem[] = [
             icon: <Share2 className="w-4 h-4 text-primary" />,
             description: "Engage and grow your social following",
           },
-          // {
-          //   name: "Content Marketing",
-          //   href: "/services/content-marketing",
-          //   icon: <FileText className="w-4 h-4 text-primary" />,
-          //   description: "Valuable content to attract customers",
-          // },
           {
             name: "Paid Advertising",
             href: "/services/paid-ads",
             icon: <ShoppingCart className="w-4 h-4 text-primary" />,
             description: "Drive targeted traffic with Paid Ads",
           },
-
         ],
       },
     ],
@@ -117,8 +105,12 @@ export const HeroHeader = () => {
   const pathname = usePathname();
   const [menuState, setMenuState] = React.useState(false);
   const isHomePage = pathname === "/";
-  const [activeMegaMenu, setActiveMegaMenu] = React.useState<string | null>(null);
-  const [mobileDropdowns, setMobileDropdowns] = React.useState<Record<string, boolean>>({});
+  const [activeMegaMenu, setActiveMegaMenu] = React.useState<string | null>(
+    null,
+  );
+  const [mobileDropdowns, setMobileDropdowns] = React.useState<
+    Record<string, boolean>
+  >({});
   const [isVisible, setIsVisible] = React.useState(true);
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [lastScrollY, setLastScrollY] = React.useState(0);
@@ -147,7 +139,9 @@ export const HeroHeader = () => {
       const currentScrollY = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
       const scrollPercent = (currentScrollY / docHeight) * 100;
-      const hideThreshold = isHomePage ? scrollPercent > 10 : currentScrollY > 100;
+      const hideThreshold = isHomePage
+        ? scrollPercent > 10
+        : currentScrollY > 100;
 
       if (currentScrollY < lastScrollY || currentScrollY < 10) {
         setIsVisible(true);
@@ -202,23 +196,32 @@ export const HeroHeader = () => {
       <nav
         data-state={menuState ? "active" : "inactive"}
         className={cn(
-          "fixed z-50 w-full duration-300 ease-in-out",
+          "fixed z-50 w-full h-[90px] duration-300 ease-in-out",
           isVisible ? "translate-y-0" : "-translate-y-full",
           isHomePage && !isScrolled
             ? "bg-transparent"
-            : "bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+            : "bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]",
         )}
       >
-        <div className="global-container md:px-4 transition-all duration-300">
-          <div className="relative flex items-center justify-between lg:justify-center py-4 lg:py-6">
+        <div className="global-container h-full md:px-4 transition-all duration-300">
+          {/* Exact 90px height row */}
+          <div className="relative flex h-[90px] items-center justify-between lg:justify-center">
             <div className="lg:absolute lg:left-0 flex items-center">
-              <Link href="/" aria-label="home" className="flex items-center space-x-2">
+              <Link
+                href="/"
+                aria-label="home"
+                className="flex items-center space-x-2"
+              >
                 <Image
-                  src={isHomePage && !isScrolled ? "/mhsocialmedia_whitelogo.png" : "/mhsocialmedia-blacklogo.jpg"}
+                  src={
+                    isHomePage && !isScrolled
+                      ? "/mhsocialmedia_whitelogo.png"
+                      : "/mhsocialmedia-blacklogo.jpg"
+                  }
                   alt="logo"
-                  width={226}
-                  height={122}
-                  className="h-9 md:h-14 w-auto transition-all duration-300"
+                  width={260}
+                  height={140}
+                  className="h-14 w-[185px] sm:h-16 sm:w-[210px] lg:h-[68px] lg:w-auto object-contain object-left transition-all duration-300"
                   priority={true}
                 />
               </Link>
@@ -231,7 +234,7 @@ export const HeroHeader = () => {
                     key={index}
                     className={cn(
                       "relative group",
-                      item.megaMenu && "hover-trigger"
+                      item.megaMenu && "hover-trigger",
                     )}
                     onMouseEnter={() => handleMegaMenuEnter(item.name)}
                     onMouseLeave={handleMegaMenuLeave}
@@ -243,7 +246,7 @@ export const HeroHeader = () => {
                         isHomePage && !isScrolled
                           ? "text-white/80 hover:text-white"
                           : "text-pallet-2 hover:text-foreground",
-                        item.megaMenu && "mega-menu-trigger"
+                        item.megaMenu && "mega-menu-trigger",
                       )}
                     >
                       <span>{item.name}</span>
@@ -251,7 +254,9 @@ export const HeroHeader = () => {
                         <svg
                           className={cn(
                             "w-4 h-4 transition-transform duration-200",
-                            activeMegaMenu === item.name ? "rotate-180" : "rotate-0"
+                            activeMegaMenu === item.name
+                              ? "rotate-180"
+                              : "rotate-0",
                           )}
                           viewBox="0 0 24 24"
                           fill="currentColor"
@@ -265,7 +270,7 @@ export const HeroHeader = () => {
                       <div
                         className={cn(
                           "absolute top-full left-1/2 transform -translate-x-1/2 mt-4 bg-background border border-border rounded-xl shadow-xl overflow-hidden z-[9999] mega-menu-dropdown",
-                          item.name === "Services" ? "w-[700px]" : "w-[400px]"
+                          item.name === "Services" ? "w-[700px]" : "w-[400px]",
                         )}
                         onMouseEnter={() => handleMegaMenuEnter(item.name)}
                         onMouseLeave={handleMegaMenuLeave}
@@ -303,7 +308,10 @@ export const HeroHeader = () => {
                             </div>
                           ) : (
                             item.megaMenu.map((section, sectionIndex) => (
-                              <div key={sectionIndex} className="mb-6 last:mb-0">
+                              <div
+                                key={sectionIndex}
+                                className="mb-6 last:mb-0"
+                              >
                                 <div className="grid gap-3">
                                   {section.items.map((subItem, subIndex) =>
                                     subItem.external ? (
@@ -348,7 +356,7 @@ export const HeroHeader = () => {
                                           )}
                                         </div>
                                       </Link>
-                                    )
+                                    ),
                                   )}
                                 </div>
                               </div>
@@ -371,20 +379,24 @@ export const HeroHeader = () => {
               aria-label={menuState ? "Close Menu" : "Open Menu"}
               className={cn(
                 "lg:hidden relative z-50 p-2 focus:outline-none focus:ring-2 focus:ring-primary",
-                isHomePage && !isScrolled ? "text-white" : "text-foreground"
+                isHomePage && !isScrolled ? "text-white" : "text-foreground",
               )}
             >
               <div className="w-6 h-6 relative">
                 <Menu
                   className={cn(
                     "absolute inset-0 transition-all duration-300",
-                    menuState ? "rotate-180 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
+                    menuState
+                      ? "rotate-180 scale-0 opacity-0"
+                      : "rotate-0 scale-100 opacity-100",
                   )}
                 />
                 <X
                   className={cn(
                     "absolute inset-0 transition-all duration-300",
-                    menuState ? "rotate-0 scale-100 opacity-100" : "-rotate-180 scale-0 opacity-0"
+                    menuState
+                      ? "rotate-0 scale-100 opacity-100"
+                      : "-rotate-180 scale-0 opacity-0",
                   )}
                 />
               </div>
@@ -402,7 +414,7 @@ export const HeroHeader = () => {
         <div
           className={cn(
             "lg:hidden fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-background border-l border-border shadow-2xl transition-transform duration-300 ease-in-out z-50 overflow-y-auto",
-            menuState ? "translate-x-0" : "translate-x-full"
+            menuState ? "translate-x-0" : "translate-x-full",
           )}
         >
           <div className="flex items-center justify-between p-4 border-b border-border">
@@ -429,7 +441,9 @@ export const HeroHeader = () => {
                       <svg
                         className={cn(
                           "w-4 h-4 transition-transform duration-200",
-                          mobileDropdowns[item.name] ? "rotate-180" : "rotate-0"
+                          mobileDropdowns[item.name]
+                            ? "rotate-180"
+                            : "rotate-0",
                         )}
                         viewBox="0 0 24 24"
                         fill="currentColor"
@@ -443,7 +457,7 @@ export const HeroHeader = () => {
                         "transition-all duration-300 ease-in-out",
                         mobileDropdowns[item.name]
                           ? "max-h-[1000px] opacity-100 visible"
-                          : "max-h-0 opacity-0 invisible overflow-hidden"
+                          : "max-h-0 opacity-0 invisible overflow-hidden",
                       )}
                     >
                       <div className="pl-2 pt-2 pb-4 space-y-4">
@@ -498,7 +512,7 @@ export const HeroHeader = () => {
                                       )}
                                     </div>
                                   </Link>
-                                )
+                                ),
                               )}
                             </div>
                           </div>
