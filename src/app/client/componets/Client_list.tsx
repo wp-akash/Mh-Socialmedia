@@ -1,96 +1,46 @@
 "use client";
 import Image from "next/image";
-
 import React, { useState } from "react";
 
 const clients = [
-  { id: 0, name: "UNFPA", image: "/client/0.unfpa.jpg" },
-  { id: 1, name: "UNHCR", image: "/client/1.unhcr.jpg" },
-  { id: 3, name: "BBC", image: "/client/3.bbc.jpg" },
-  // { id: 4, name: "Government", image: "/client/4.gono.jpg" },
-  { id: 5, name: "HEU", image: "/client/5.heu.jpg" },
-  { id: 6, name: "POL", image: "/client/6.pol.jpg" },
-  { id: 7, name: "SOTI", image: "/client/7.soti.jpg" },
-  // { id: 8, name: "Help Bot", image: "/client/8.help_bot.jpg" },
-  // { id: 9, name: "TED", image: "/client/9.ted.jpg" },
-  { id: 10, name: "Midwife", image: "/client/10.midwife.jpg" },
-  { id: 11, name: "Anzara", image: "/client/anzara.jpg" },
+  // { id: 8, name: "Anzara", image: "/client/anzara.png" },
   {
-    id: 12,
-    name: "Dhaka University",
-    image: "/client/12.Dhaka_University_logo.svg.png",
-  },
-  {
-    id: 13,
-    name: "Treatment Sri Lanka",
-    image: "/client/13.Treatment_In_Sri_Lanka_logo.jpg",
-  },
-  // { id: 14, name: "Meher", image: "/client/meher.jpg" },
-  // { id: 15, name: "Azran", image: "/client/15.azran logo.jpg" },
-  // { id: 15, name: "Elor", image: "/client/elor.jpg" },
-  {
-    id: 16,
-    name: "Aesthetic Events",
-    image: "/client/16.Aesthetic Events-logo.jpg",
-  },
-  // { id: 17, name: "BD Patient Care", image: "/client/17.bd_paritent_care.jpg" },
-  { id: 18, name: "Cotton Club", image: "/client/18.Cotton_Club.jpg" },
-  { id: 19, name: "Shirtex", image: "/client/19.shirtex.png" },
-  // { id: 20, name: "PAL", image: "/client/20.pal.jpg" },
-  // { id: 21, name: "AL Khejurian", image: "/client/21.AL-Khejurian-logo.jpg" },
-  // { id: 22, name: "CMMS", image: "/client/22.cmms.jpg" },
-  // { id: 23, name: "Endeavor", image: "/client/endevor_fashion.jpg" },
-  {
-    id: 24,
+    id: 1,
     name: "J&H Holdings",
     image: "/client/24.jandhholdings-limited-logo.png",
   },
-  // { id: 25, name: "Aran Properties", image: "/client/aran_properties.jpg" },
-  // { id: 27, name: "Conrem", image: "/client/conrembd.png" },
-  // { id: 28, name: "Faquirs", image: "/client/faquirs.jpg" },
-  // { id: 29, name: "Lighthouse BD", image: "/client/29.logo-of-lighthousebd.jpg"},
-  { id: 30, name: "KDC", image: "/client/khabardabarcatring.jpg" },
-  // { id: 31, name: "CSD DMC", image: "/client/31.logo.jpg" },
-  // { id: 32, name: "Fittoro", image: "/client/32.fittoro.jpg" },
-  { id: 33, name: "GT Engineering", image: "/client/33.gtengineering.png" },
-  { id: 34, name: "ELCO", image: "/client/34.elco.png" },
-  // { id: 35, name: "Halal 10", image: "/client/35.halal.jpg" },
-  // { id: 36, name: "Rabbani", image: "/client/36.rabbani.jpg" },
-  { id: 37, name: "Hoq Surgical", image: "/client/37.hoq.png" },
-  // { id: 38, name: "Elegant", image: "/client/38.elegant.png" },
-  // { id: 39, name: "Exista Digital", image: "/client/existadigital.png" },
-  // { id: 40, name: "Farhana Mobin", image: "/client/farhana_mobin.png" },
-  { id: 41, name: "Hotel Crystal Rose", image: "/client/Hotelcrystalrose.png" },
-  { id: 42, name: "ksidata Research", image: "/client/ksidataresearch.jpg" },
-  // { id: 43, name: "Lifestyle ERP", image: "/client/lifestyle_erp.webp" },
-  // { id: 44, name: "Guided Dubai", image: "/client/guideddubai.png" },
-  // { id: 45, name: "MBP", image: "/client/mbp.png" },
-  // { id: 46, name: "Momtaz Trauma", image: "/client/momtaz_trauma.png" },
   {
-    id: 47,
-    name: "Northern Workforce",
-    image: "/client/northernworkforce.png",
+    id: 2,
+    name: "Aran Properties",
+    image: "/client/25.Aran-Properties-logo.jpg",
   },
-  { id: 48, name: "Studio 19th", image: "/client/studio19thbd.jpg" },
-  // { id: 49, name: "Tamnbd", image: "/client/tamnbd.png" },
-  // { id: 50, name: "Xside21", image: "/client/xside21.png" },
-  // { id: 51, name: "Zaz Technology", image: "/client/zaztechnology.png" },
-  // { id: 52, name: "ZSK Solution", image: "/client/zsk_solution.jpg" },
-  { id: 53, name: "CSQE", image: "/client/csqe.webp" },
-  { id: 54, name: "Sherpa Power", image: "/client/logo_color.svg" },
-  // { id: 55, name: "Innovate Spring", image: "/client/Innovate_Spring.png" },
+  { id: 3, name: "KDC", image: "/client/KDC-Logo.png" },
+  { id: 4, name: "Sadakalo", image: "/client/Sadakalo.png" },
+  { id: 5, name: "Shirtex", image: "/client/Shirtex.png" },
+  // { id: 6, name: "The ICT Hub", image: "/client/The-ICT-hub-logo.png" },
+  { id: 7, name: "Aesthetic Events", image: "/client/aesthetic_events.jpg" },
+
+  { id: 9, name: "BD Patient Care", image: "/client/bd_patientcare.jpg" },
+  { id: 10, name: "CDB Contracting LLC", image: "/client/cdbblack.png" },
+  { id: 11, name: "Cotton Club", image: "/client/cottonclubiconlogo.png" },
+  { id: 12, name: "Dally Shopping", image: "/client/ds-logo.png" },
+  { id: 13, name: "Jameela Homes Spa", image: "/client/jameela.png" },
+  { id: 14, name: "Manzar", image: "/client/manzar.png" },
+  { id: 15, name: "Mithai", image: "/client/mithai_logo.png" },
   {
-    id: 56,
+    id: 16,
     name: "Moonflower Tailoring",
     image: "/client/moonflowertailoring.png",
   },
-  { id: 57, name: "CDB Contracting LLC", image: "/client/cdbblack.png" },
+  { id: 17, name: "Panshir Resort", image: "/client/panshiresort.png" },
+  { id: 18, name: "Rongroop", image: "/client/rongroop.png" },
   {
-    id: 58,
+    id: 19,
     name: "Splash Men Salon",
     image: "/client/splash-men-salon-logo.jpeg",
   },
-  { id: 59, name: "Jameela Homes Spa", image: "/client/jamela.png" },
+  { id: 20, name: "Unicert Global", image: "/client/unicertglobal.png" },
+  { id: 21, name: "ZSK Solution", image: "/client/zsksolution.png" },
 ];
 
 function Client_list() {
@@ -98,29 +48,31 @@ function Client_list() {
   const visibleClients = showAll ? clients : clients.slice(0, 30);
 
   return (
-    <div className="global-container mx-auto py-32 px-6">
-      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-5 lg:grid-cols-6 gap-8">
+    <div className="global-container mx-auto py-16 sm:py-24 lg:py-32 px-0 sm:px-0 lg:px-0">
+      <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-4 sm:gap-6 md:gap-8 justify-items-center">
         {visibleClients.map((client, idx) => (
           <div
-            key={idx}
-            className="flex flex-col items-center bg-white dark:bg-zinc-900 rounded-xl shadow p-4"
+            key={client.id}
+            className="flex flex-col items-center justify-center w-full max-w-[145px] sm:max-w-[180px] md:max-w-[200px] bg-white dark:bg-zinc-900 rounded-xl shadow p-2.5 sm:p-4"
           >
-            <Image
-              src={client.image}
-              alt={client.name}
-              width={100}
-              height={100}
-              className="w-27 h-27 rounded-full object-scale-down mb-3 border-1 border-[#e5e5e5
-] shadow"
-              priority={idx === 0}
-            />
-            <h3 className="text-md text-zinc-900 dark:text-white mb-1 paragraph text-center">
+            <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full border border-[#e5e5e5] shadow bg-white flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-hidden mb-2 sm:mb-3">
+              <Image
+                src={client.image}
+                alt={client.name}
+                width={160}
+                height={160}
+                sizes="(max-width: 640px) 96px, (max-width: 768px) 128px, 160px"
+                className="w-full h-full object-contain"
+                priority={idx === 0}
+              />
+            </div>
+            <h3 className="text-xs sm:text-sm md:text-md text-zinc-900 dark:text-white mb-0.5 sm:mb-1 paragraph text-center">
               {client.name}
             </h3>
-            {/* <p className="small-text">{client.name}</p> */}
           </div>
         ))}
       </div>
+
       {!showAll && clients.length > 30 && (
         <div className="flex justify-center mt-8">
           <button

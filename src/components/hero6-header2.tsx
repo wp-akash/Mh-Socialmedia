@@ -98,6 +98,7 @@ const menuItems: MenuItem[] = [
     ],
   },
   { name: "Our Works", href: "/our-work" },
+  { name: "Our Client", href: "/client" },
   { name: "Blog", href: "/blog" },
 ];
 

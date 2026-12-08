@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import Image from "next/image";
 import { Code, Edit, User, Briefcase, GraduationCap, X } from "lucide-react";
 
 // Define the job role type
@@ -18,6 +19,30 @@ interface FormData {
   category: string;
   message: string;
 }
+
+const clients = [
+  { id: 1, name: "J&H Holdings", image: "/client/24.jandhholdings-limited-logo.png" },
+  { id: 2, name: "Aran Properties", image: "/client/25.Aran-Properties-logo.jpg" },
+  { id: 3, name: "KDC", image: "/client/KDC-Logo.png" },
+  { id: 4, name: "Sadakalo", image: "/client/Sadakalo.png" },
+  { id: 5, name: "Shirtex", image: "/client/Shirtex.png" },
+  { id: 6, name: "The ICT Hub", image: "/client/The-ICT-hub-logo.png" },
+  { id: 7, name: "Aesthetic Events", image: "/client/aesthetic_events.jpg" },
+  { id: 8, name: "Anzara", image: "/client/anzara.png" },
+  { id: 9, name: "BD Patient Care", image: "/client/bd_patientcare.jpg" },
+  { id: 10, name: "CDB Contracting LLC", image: "/client/cdbblack.png" },
+  { id: 11, name: "Cotton Club", image: "/client/cottonclubiconlogo.png" },
+  { id: 12, name: "DS", image: "/client/ds-logo.png" },
+  { id: 13, name: "Jameela Homes Spa", image: "/client/jameela.png" },
+  { id: 14, name: "Manzar", image: "/client/manzar.png" },
+  { id: 15, name: "Mithai", image: "/client/mithai_logo.png" },
+  { id: 16, name: "Moonflower Tailoring", image: "/client/moonflowertailoring.png" },
+  { id: 17, name: "Panshir Resort", image: "/client/panshiresort.png" },
+  { id: 18, name: "Rongroop", image: "/client/rongroop.png" },
+  { id: 19, name: "Splash Men Salon", image: "/client/splash-men-salon-logo.jpeg" },
+  { id: 20, name: "Unicert Global", image: "/client/unicertglobal.png" },
+  { id: 21, name: "ZSK Solution", image: "/client/zsksolution.png" },
+];
 
 const Career_grid = () => {
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
@@ -159,6 +184,28 @@ const Career_grid = () => {
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300"></div>
             </div>
           ))}
+        </div>
+
+        {/* Client Logos */}
+        <div className="mt-20">
+          <h3 className="h3 text-center mb-10">Our Clients</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            {clients.map((client, idx) => (
+              <div
+                key={client.id}
+                className="flex items-center justify-center bg-white rounded-xl shadow p-4 h-32"
+              >
+                <Image
+                  src={client.image}
+                  alt={client.name}
+                  width={140}
+                  height={80}
+                  className="max-h-20 w-auto object-contain"
+                  priority={idx === 0}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
