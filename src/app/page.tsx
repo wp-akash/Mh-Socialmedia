@@ -14,6 +14,8 @@ import Connect_With_Us from "@/components/Connect_With_Us";
 import Testimonials from "@/components/Testimonials";
 import Why_choose_MH from "@/components/ui/Why_choose_MH";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   return (
     <>

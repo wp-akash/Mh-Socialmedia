@@ -1,5 +1,4 @@
-'use client'
-
+import { createPageMetadata } from '@/lib/page-metadata';
 // import Breadcrumbs from '@/components/Breadcrumbs'
 import Paid_ads_Faq from './components/Paid_ads_Faq';
 // import WhyChoose_web_application from './components/WhyChoose_web_application';
@@ -17,6 +16,13 @@ import Paid_ads_Process from './components/Paid_ads_Process';
 import Paid_ads_Call_to_Action from './components/Paid_ads_Call_to_Action';
 
 
+
+export const metadata = createPageMetadata({
+  title: 'Paid Ads Management in Dubai',
+  description:
+    'Performance advertising on Google, Instagram, YouTube, TikTok and LinkedIn for Dubai and GCC businesses, focused on leads and sales.',
+  path: '/services/paid-ads',
+});
 
 export default function SoftwareSupportAndServices() {
   return (

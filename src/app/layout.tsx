@@ -4,9 +4,9 @@ import { HeroHeader } from "@/components/hero6-header2";
 import ConditionalLayout from "@/components/ConditionalLayout";
 import LanguageToggle from "@/components/LanguageToggle";
 // import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import { SITE_URL } from "@/lib/site";
 import { Poppins } from "next/font/google";
 // import Loader from "@/components/Loader";
-import Script from "next/script";
 const poppins = Poppins({
   subsets: ["latin"],
   display: "swap",
@@ -15,10 +15,10 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title:
-    "Home - MH Social Media",
+  metadataBase: new URL(SITE_URL),
+  title: "MH Social Media | Digital Marketing Agency in Dubai",
   description:
-    "MH Social Media is a marketing company that provides marketing solutions, services, and consultations to a range of organizations worldwide. Embrace innovation and growth with MH Social Media, where reliable solutions perfect for your needs await you. Our expertise lies in driving your organization's growth by providing modern and innovative solutions utilizing advanced technology and tools.",
+    "MH Social Media is a digital marketing agency in Dubai. We help brands across the UAE and GCC grow with social media, ads, SEO, branding and web development.",
   icons: {
     icon: "/faveicon.png",
   },
@@ -34,13 +34,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={poppins.className}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-        {/* Google Tag Manager */}
-
-      </head>
       <body>
         {/* <SmoothScrollProvider> */}
         {/* <Loader /> */}

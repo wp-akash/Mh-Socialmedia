@@ -1,3 +1,4 @@
+import { createPageMetadata } from '@/lib/page-metadata';
 import React from "react";
 import Privacy_intro from "./components/Privacy_intro";
 
@@ -414,5 +415,12 @@ function page() {
     </>
   );
 }
+
+export const metadata = createPageMetadata({
+  title: 'Privacy Policy',
+  description:
+    'How MH Social Media collects, uses and protects your personal information.',
+  path: '/privacy-policy',
+});
 
 export default page;

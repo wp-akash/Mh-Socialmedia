@@ -1,5 +1,4 @@
-'use client'
-
+import { createPageMetadata } from '@/lib/page-metadata';
 // import Breadcrumbs from '@/components/Breadcrumbs'
 import Branding_and_design_Faq from './components/Branding_and_design_Faq';
 // import WhyChoose_web_application from './components/WhyChoose_web_application';
@@ -17,6 +16,13 @@ import Branding_and_design_Process from './components/Branding_and_design_Proces
 import Branding_and_design_Call_to_Action from './components/Branding_and_design_Call_to_Action';
 
 
+
+export const metadata = createPageMetadata({
+  title: 'Branding and Design Services in Dubai',
+  description:
+    'More than a logo. We build brands that people in Dubai and the GCC remember, from visual identity to social media design.',
+  path: '/services/branding-and-design',
+});
 
 export default function SoftwareSupportAndServices() {
   return (

@@ -1,8 +1,5 @@
-"use client";
-
-import React, { useRef } from "react";
+import { Inter } from "next/font/google";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight, MoveDown } from "lucide-react";
 
 // ── Logos strip data ──────────────────────────────────────────────
@@ -12,26 +9,22 @@ const clients = [
   { name: "SEO Pro" },
 ];
 
-// ── Fade-up helper ────────────────────────────────────────────────
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 32 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.75, delay, ease: [0.25, 0.4, 0.25, 1] },
-});
+const inter = Inter({ subsets: ["latin"], display: "swap" });
+
+// CSS animations start with the first paint, without waiting for JavaScript.
+// The headline only slides, so it can be read right away.
+const SLIDE_UP = "animate-in slide-in-from-bottom-8 duration-700 fill-mode-both motion-reduce:animate-none";
+const FADE_UP = `${SLIDE_UP} fade-in`;
 
 // ── Main Component ────────────────────────────────────────────────
 export default function HeroSction() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
   return (
     <section
-      className="relative w-full h-screen min-h-[640px] overflow-hidden bg-[#0a0a0a] text-white select-none"
-      style={{ fontFamily: "'Inter', sans-serif" }}
+      className={`${inter.className} relative w-full h-screen min-h-[640px] overflow-hidden bg-[#0a0a0a] text-white select-none`}
     >
       {/* ── Background Video (full bleed) ── */}
       <div className="absolute inset-0 z-0">
         <video
-          ref={videoRef}
           autoPlay
           muted
           loop
@@ -67,27 +60,25 @@ export default function HeroSction() {
           <div className="max-w-2xl xl:max-w-3xl">
 
             {/* Badge */}
-            <motion.div {...fadeUp(0.1)} className="mb-6">
+            <div className={`${FADE_UP} delay-100 mb-6`}>
               <span className="inline-flex items-center gap-2 text-xs font-[400] tracking-widest uppercase text-white border border-white rounded-full px-4 py-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#c8f244] animate-pulse" />
                 Dubai's Leading Digital Agency
               </span>
-            </motion.div>
+            </div>
 
             {/* Headline */}
-            <motion.h1
-              {...fadeUp(0.25)}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-[3rem] font-[600] leading-[1.05] tracking-tight text-white"
+            <h1
+              className={`${SLIDE_UP} text-4xl sm:text-5xl md:text-6xl lg:text-[3rem] font-[600] leading-[1.05] tracking-tight text-white`}
             >
               Grow Your Brand in Dubai <span className="text-[#c8f244]">With Marketing</span> That Delivers <span className="text-[#c8f244]">Real Results</span>
 
 
-            </motion.h1>
+            </h1>
 
             {/* CTA Buttons */}
-            <motion.div
-              {...fadeUp(0.45)}
-              className="mt-10 flex flex-wrap items-center gap-4 sm:gap-6"
+            <div
+              className={`${FADE_UP} delay-300 mt-10 flex flex-wrap items-center gap-4 sm:gap-6`}
             >
               {/* Primary pill button — yellow/lime with dark arrow */}
 
@@ -112,14 +103,13 @@ export default function HeroSction() {
                   className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"
                 />
               </Link>
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* ── Bottom bar ── */}
-        <motion.div
-          {...fadeUp(0.65)}
-          className="pb-8 sm:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-8"
+        <div
+          className={`${FADE_UP} delay-500 pb-8 sm:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-8`}
         >
           {/* Left: description + scroll */}
           <div className="flex flex-col gap-5 max-w-lg">
@@ -160,13 +150,9 @@ export default function HeroSction() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* ── Inter font import ── */}
-      <style jsx global>{`
-        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
-      `}</style>
     </section >
   );
 }

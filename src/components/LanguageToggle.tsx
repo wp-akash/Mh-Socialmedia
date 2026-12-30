@@ -20,7 +20,11 @@ export default function LanguageToggle() {
   const [language, setLanguage] = useState<Language>("en");
 
   useEffect(() => {
-    setLanguage(getStoredLanguage());
+    const storedLanguage = getStoredLanguage();
+    setLanguage(storedLanguage);
+
+    // Google Translate is heavy, and English visitors do not need it
+    if (storedLanguage === "en") return;
 
     if (!document.getElementById("gt-custom-styles")) {
       const style = document.createElement("style");

@@ -30,6 +30,7 @@ export default function Our_work_herosection() {
                         </motion.div>
                         <motion.h1
                             {...fadeUp(0.1)}
+                            initial={{ y: 24 }} // Visible from the start: a hidden headline would wait for JavaScript
                             className="text-4xl sm:text-5xl md:text-[3rem] font-[600] leading-[1.1] tracking-tight text-zinc-900"
                         >
                             Our Work

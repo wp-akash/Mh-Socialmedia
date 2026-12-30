@@ -1,5 +1,4 @@
-'use client'
-
+import { createPageMetadata } from '@/lib/page-metadata';
 // import Breadcrumbs from '@/components/Breadcrumbs'
 import Web_development_application_Faq from './components/Web_development_application_Faq';
 // import WhyChoose_web_application from './components/WhyChoose_web_application';
@@ -17,6 +16,13 @@ import WebDevelopmentWorkProcess from './components/Web_development_Work_Process
 import WebDevelopmentCallToAction from './components/Web_development_Call_to_Action';
 
 
+
+export const metadata = createPageMetadata({
+  title: 'Web Development Company in Dubai',
+  description:
+    'High-performance websites for Dubai and GCC businesses, built to earn trust and turn visitors into customers.',
+  path: '/services/web-development',
+});
 
 export default function SoftwareSupportAndServices() {
   return (

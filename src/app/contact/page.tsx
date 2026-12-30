@@ -1,3 +1,4 @@
+import { createPageMetadata } from '@/lib/page-metadata';
 // import Breadcrumbs from "@/components/Breadcrumbs";
 import Booking from "@/components/Booking";
 import LocationSection from "./componets/LocationSection";
@@ -151,5 +152,12 @@ const ContactBanner = () => {
 
   );
 };
+
+export const metadata = createPageMetadata({
+  title: 'Contact Us: Book a Free Call',
+  description:
+    'Tell us about your project. Contact MH Social Media in Dubai to talk about social media, ads, SEO, branding or a new website.',
+  path: '/contact',
+});
 
 export default ContactBanner;

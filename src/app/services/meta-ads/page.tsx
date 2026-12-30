@@ -1,5 +1,4 @@
-'use client'
-
+import { createPageMetadata } from '@/lib/page-metadata';
 // import Breadcrumbs from '@/components/Breadcrumbs'
 import Web_application_Faq from './components/Web_application_Faq';
 // import WhyChoose_web_application from './components/WhyChoose_web_application';
@@ -17,6 +16,13 @@ import Facebook_Work_Process from './components/Facebook_Work_Process';
 import MetaAds_Call_to_Action from './components/MetaAds_Call_to_Action';
 
 
+
+export const metadata = createPageMetadata({
+  title: 'Meta Ads Agency in Dubai: Facebook and Instagram',
+  description:
+    'Turn Facebook and Instagram users into leads, bookings and buyers with data-driven Meta Ads campaigns for Dubai and GCC brands.',
+  path: '/services/meta-ads',
+});
 
 export default function SoftwareSupportAndServices() {
   return (

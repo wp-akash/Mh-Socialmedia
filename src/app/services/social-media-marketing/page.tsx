@@ -1,5 +1,4 @@
-'use client'
-
+import { createPageMetadata } from '@/lib/page-metadata';
 // import Breadcrumbs from '@/components/Breadcrumbs'
 import Social_media_application_Faq from './components/Social_media_application_Faq';
 // import WhyChoose_web_application from './components/WhyChoose_web_application';
@@ -17,6 +16,13 @@ import Social_media_Work_Process from './components/Social_media_Work_Process';
 import Social_mediaAds_Call_to_Action from './components/Social_media_Call_to_Action';
 
 
+
+export const metadata = createPageMetadata({
+  title: 'Social Media Marketing in Dubai',
+  description:
+    'Strategy, creative content and short-form video that help Dubai and GCC businesses win attention, engagement, leads and sales.',
+  path: '/services/social-media-marketing',
+});
 
 export default function SoftwareSupportAndServices() {
   return (

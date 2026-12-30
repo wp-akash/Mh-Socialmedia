@@ -113,6 +113,7 @@ function TestimonialCard({ item }: { item: (typeof testimonials)[0] }) {
                     <img
                         src={item.avatar}
                         alt={item.name}
+                        loading="lazy"
                         width={40}
                         height={40}
                         className="w-full h-full object-cover"

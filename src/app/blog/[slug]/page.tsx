@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${post.seoTitle || post.title} | MH Social Media`,
     description: post.seoDescription || post.title,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title: post.seoTitle || post.title,
       description: post.seoDescription || post.title,

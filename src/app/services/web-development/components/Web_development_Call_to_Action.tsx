@@ -27,7 +27,7 @@ const Web_development_Call_to_Action = () => {
     return (
         <section
             className="relative w-full overflow-hidden min-h-[480px] md:min-h-[560px] flex items-center justify-center py-20 px-4 sm:px-6 md:px-12 bg-fixed bg-cover bg-center"
-            style={{ backgroundImage: "url('/Campaign.jpg')" }}
+            style={{ backgroundImage: "url('/Campaign.webp')" }}
         >
             {/* Lighter overlay to keep the background image crisp & clear */}
             <div className="absolute inset-0 bg-black/35 z-0" />

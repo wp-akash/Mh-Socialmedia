@@ -1,5 +1,4 @@
-'use client'
-
+import { createPageMetadata } from '@/lib/page-metadata';
 // import Breadcrumbs from '@/components/Breadcrumbs'
 import Google_application_Faq from './components/Google_application_Faq';
 // import WhyChoose_web_application from './components/WhyChoose_web_application';
@@ -17,6 +16,13 @@ import Google_Work_Process from './components/Google_Work_Process';
 import GoogleAds_Call_to_Action from './components/GoogleAds_Call_to_Action';
 
 
+
+export const metadata = createPageMetadata({
+  title: 'Google Ads Agency in Dubai',
+  description:
+    'Reach customers when they are ready to buy. We build and manage Search, Display, Video and Shopping campaigns for Dubai and GCC brands.',
+  path: '/services/google-ads',
+});
 
 export default function SoftwareSupportAndServices() {
   return (

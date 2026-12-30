@@ -20,8 +20,9 @@ export default function Connect_With_Us() {
                         className="relative w-full aspect-[4/3] md:aspect-square lg:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl"
                     >
                         <img
-                            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2670&auto=format&fit=crop"
+                            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=75&w=1200&auto=format&fit=crop"
                             alt="Connect with us"
+                            loading="lazy"
                             className="w-full h-full object-cover"
                         />
                     </motion.div>

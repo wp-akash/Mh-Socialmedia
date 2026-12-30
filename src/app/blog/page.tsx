@@ -1,9 +1,17 @@
+import { createPageMetadata } from '@/lib/page-metadata';
 import React from 'react'
 // import Breadcrumbs from '../../components/Breadcrumbs'
 import Blog_one from './components/Blog_one'
 import Blog_two from './components/Blog_two'
 import { getAllBlogPosts } from '@/app/admin/actions/blog'
 import BlogBanner from '@/components/BlogBanner';
+
+export const metadata = createPageMetadata({
+  title: 'Blog: Digital Marketing Tips for Dubai Businesses',
+  description:
+    'Practical tips on social media, ads and SEO for Dubai businesses, plus the latest digital marketing trends.',
+  path: '/blog',
+});
 
 // Always show the latest saved posts
 export const dynamic = 'force-dynamic';

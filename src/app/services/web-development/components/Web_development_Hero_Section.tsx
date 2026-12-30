@@ -30,6 +30,7 @@ export default function Web_development_Hero_Section() {
                         </motion.div>
                         <motion.h1
                             {...fadeUp(0.1)}
+                            initial={{ y: 24 }} // Visible from the start: a hidden headline would wait for JavaScript
                             className="text-4xl sm:text-5xl md:text-[3rem] font-[600] leading-[1.1] tracking-tight text-zinc-900"
                         >
                             Build a Website That Works as Hard as Your Business
@@ -73,7 +74,7 @@ export default function Web_development_Hero_Section() {
 
                 {/* ── Hero Image ── */}
                 <motion.div
-                    initial={{ opacity: 0, y: 40 }}
+                    initial={{ y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, delay: 0.25, ease: [0.25, 0.4, 0.25, 1] }}
