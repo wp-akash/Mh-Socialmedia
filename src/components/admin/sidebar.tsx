@@ -131,7 +131,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               /* Logo when expanded */
               <Image
                 src="/Mhsocialmedia.jpg"
-                alt="The ICT Hub"
+                alt="MH Social Media"
                 width={220}
                 height={50}
                 className="object-contain h-10 w-auto"

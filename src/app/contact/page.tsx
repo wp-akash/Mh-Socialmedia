@@ -7,7 +7,10 @@ const ContactBanner = () => {
   return (
     <>
       {/* <Breadcrumbs pageTitle="Contact Us" /> */}
-      <Booking />
+      {/* Clears the fixed navbar; Booking is also used mid-page on the service pages */}
+      <div className="bg-white pt-20 md:pt-16">
+        <Booking />
+      </div>
 
       {/* <div className="bg-white relative overflow-hidden">
   <Image

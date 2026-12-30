@@ -1,4 +1,4 @@
-import { baseAPI } from '@/lib/api';
+import { getMetadata } from '@/lib/metadata-store';
 import { MetadataManager } from '@/components/admin/metadata-manager';
 
 export const metadata = {
@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 export default async function TagsPage() {
-  const tags = await baseAPI.get('/tags').catch(() => []);
+  const tags = await getMetadata('tags');
 
   return (
     <div className="space-y-6">

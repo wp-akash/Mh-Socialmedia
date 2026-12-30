@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { getCurrentUser } from '@/app/admin/actions/auth';
 import { baseAPI } from '@/lib/api';
+import { getAllPosts } from '@/lib/blog-store';
+import { getMetadata } from '@/lib/metadata-store';
 import {
   FileText, Users, MessageSquare, TrendingUp,
   Eye, Edit, ArrowRight, CheckCircle, Clock, FolderOpen
@@ -37,11 +39,10 @@ function buildCategoryBreakdown(posts: any[]) {
 }
 
 export default async function DashboardPage() {
-  const allPostsRaw = await baseAPI.get('/blogs').catch(() => []);
-  const allPosts = allPostsRaw.map((p: any) => ({ ...p, createdAt: p.created_at }));
+  const allPosts = await getAllPosts();
   const allUsers = await baseAPI.get('/users').catch(() => []);
   const inquiries = await baseAPI.get('/inquiries').catch(() => []);
-  const categories = await baseAPI.get('/categories').catch(() => []);
+  const categories = await getMetadata('categories');
   const currentUser = await getCurrentUser();
 
   // Real counts

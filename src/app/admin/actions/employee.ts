@@ -1,6 +1,7 @@
 'use server';
 
 import { baseAPI } from '@/lib/api';
+import { requireAdmin } from '@/lib/require-admin';
 import { revalidatePath } from 'next/cache';
 
 export interface Employee {
@@ -32,6 +33,7 @@ export interface EmployeeActionResult {
 }
 
 export async function saveEmployeeAction(data: EmployeeFormData): Promise<EmployeeActionResult> {
+  await requireAdmin();
   try {
     if (!data.name.trim()) return { success: false, message: 'Name is required.' };
     if (!data.phone.trim()) return { success: false, message: 'Phone number is required.' };
@@ -67,6 +69,7 @@ export async function saveEmployeeAction(data: EmployeeFormData): Promise<Employ
 }
 
 export async function deleteEmployeeAction(id: string): Promise<EmployeeActionResult> {
+  await requireAdmin();
   try {
     await baseAPI.delete(`/employees/${id}`);
     revalidatePath('/admin/employees');
@@ -78,6 +81,7 @@ export async function deleteEmployeeAction(id: string): Promise<EmployeeActionRe
 }
 
 export async function getAllEmployeesAction(): Promise<Employee[]> {
+  await requireAdmin();
   try {
     const data = await baseAPI.get('/employees');
     // Map snake_case to camelCase

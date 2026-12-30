@@ -1,13 +1,13 @@
 import { BlogEditor } from '@/components/admin/blog-editor';
-import { baseAPI } from '@/lib/api';
+import { getMetadata } from '@/lib/metadata-store';
 
 export const metadata = {
   title: 'Create New Post | Admin Portal',
 };
 
 export default async function NewBlogPostPage() {
-  const categories = await baseAPI.get('/categories').catch(() => []);
-  const tags = await baseAPI.get('/tags').catch(() => []);
+  const categories = await getMetadata('categories');
+  const tags = await getMetadata('tags');
 
   return (
     <div className="space-y-6">

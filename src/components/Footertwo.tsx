@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import {
-  Facebook,
-  Twitter,
-  Linkedin,
-  Instagram,
-  Youtube,
-  Dribbble,
-} from "lucide-react";
+import SocialLinks from "./SocialLinks";
 import Whatsapp from "./Whatsapp";
 
 const footerLinks = [
@@ -45,7 +38,6 @@ const footerLinks = [
         title: "Social Media Marketing",
         href: "/services/social-media-marketing",
       },
-      { title: "Content Marketing", href: "/services/content-marketing" },
       { title: "Paid Advertising", href: "/services/paid-ads" },
     ],
   },
@@ -81,26 +73,7 @@ export default function Footertwo() {
               </div>
 
               {/* Social Icons (Moved below the button) */}
-              <div className="flex items-center gap-6 text-white/60">
-                <Link href="#" className="hover:text-white transition-colors">
-                  <Facebook size={20} />
-                </Link>
-                <Link href="#" className="hover:text-white transition-colors">
-                  <Linkedin size={20} />
-                </Link>
-                <Link href="#" className="hover:text-white transition-colors">
-                  <Instagram size={20} />
-                </Link>
-                <Link href="#" className="hover:text-white transition-colors">
-                  <Youtube size={20} />
-                </Link>
-                <Link href="#" className="hover:text-white transition-colors">
-                  <Dribbble size={20} />
-                </Link>
-                <Link href="#" className="hover:text-white transition-colors">
-                  <Twitter size={20} />
-                </Link>
-              </div>
+              <SocialLinks />
             </div>
 
             {/* Right: Links */}

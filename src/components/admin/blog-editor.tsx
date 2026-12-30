@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { saveBlogPost } from '@/app/admin/actions/blog';
+import { resizeImage } from '@/lib/resize-image';
 import { toast } from 'sonner';
 
 import { MetadataItem } from '@/lib/metadata-store';
@@ -151,7 +152,7 @@ export function BlogEditor({ initialData, availableCategories, availableTags }: 
   const handleSave = (targetStatus: 'Draft' | 'Published') => {
     const content = editorRef.current?.innerHTML || '';
     startTransition(async () => {
-      const result = await saveBlogPost({
+      const saveRequest = saveBlogPost({
         id: initialData?.id,
         title,
         slug,
@@ -166,6 +167,13 @@ export function BlogEditor({ initialData, availableCategories, availableTags }: 
         faqs,
         readTime,
       });
+
+      // Keep the editor open on failure (e.g. an expired login) so the post is not lost
+      const result = await saveRequest.catch(() => null);
+      if (!result) {
+        toast.error('Could not save. Log in again in a new tab, then come back and save.');
+        return;
+      }
 
       if (result.success) {
         toast.success(result.message);
@@ -182,16 +190,16 @@ export function BlogEditor({ initialData, availableCategories, availableTags }: 
   };
 
   // Featured Image
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setUploading(true);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setFeaturedImage(reader.result as string);
-        setUploading(false);
-      };
-      reader.readAsDataURL(file);
+    if (!file) return;
+    setUploading(true);
+    try {
+      setFeaturedImage(await resizeImage(file));
+    } catch {
+      toast.error('Could not open this picture. Use a JPG, PNG or WebP file.');
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -356,7 +364,7 @@ export function BlogEditor({ initialData, availableCategories, availableTags }: 
             <div className="font-sans max-w-lg space-y-1">
               <div className="flex items-center gap-1 text-xs text-zinc-500">
                 <div className="w-4 h-4 bg-zinc-200 rounded-full" />
-                <span>theicthub.com</span>
+                <span>mhsocialmedia.ae</span>
                 <span className="mx-0.5">›</span><span>blog</span>
                 <span className="mx-0.5">›</span>
                 <span className="font-mono text-[11px] truncate max-w-[200px]">{displaySlug}</span>

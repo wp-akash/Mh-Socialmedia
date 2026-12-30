@@ -1,31 +1,23 @@
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { auth, isAdminSession } from '@/auth';
 
-export function proxy(request: NextRequest) {
-  // Check if the user is accessing the admin area (except login)
-  if (request.nextUrl.pathname.startsWith('/admin') && !request.nextUrl.pathname.startsWith('/admin/login')) {
-    const authCookie = request.cookies.get('auth-token');
+export default auth((request) => {
+  const { pathname, search } = request.nextUrl;
 
-    // If no auth cookie, redirect to login
-    if (!authCookie) {
-      const loginUrl = request.nextUrl.clone();
-      loginUrl.pathname = '/admin/login';
-      return NextResponse.redirect(loginUrl);
-    }
+  // The old login address only redirects to /login
+  if (pathname === '/admin/login' || isAdminSession(request.auth)) {
+    return NextResponse.next();
   }
 
-  // If accessing login page while already authenticated, redirect to dashboard
-  if (request.nextUrl.pathname.startsWith('/admin/login')) {
-    const authCookie = request.cookies.get('auth-token');
-    if (authCookie) {
-      const dashboardUrl = request.nextUrl.clone();
-      dashboardUrl.pathname = '/admin/dashboard';
-      return NextResponse.redirect(dashboardUrl);
-    }
+  // Server Actions and other writes get a 401; page visits go to the login page
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  return NextResponse.next();
-}
+  const loginUrl = new URL('/login', request.nextUrl);
+  loginUrl.searchParams.set('callbackUrl', pathname + search);
+  return NextResponse.redirect(loginUrl);
+});
 
 export const config = {
   matcher: ['/admin/:path*'],

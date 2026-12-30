@@ -1,46 +1,45 @@
 'use server';
 
-import { baseAPI } from '@/lib/api';
+import { z } from 'zod';
+import { deleteBlogImage, isUploadedImage, saveBlogImage } from '@/lib/blog-images';
+import { getAllPosts, getPublishedPosts, saveAllPosts, type BlogPost } from '@/lib/blog-store';
+import { addMissingMetadata, toSlug } from '@/lib/metadata-store';
+import { requireAdmin } from '@/lib/require-admin';
 import { revalidatePath } from 'next/cache';
 
-export interface FAQItem {
-  question: string;
-  answer: string;
-}
+const AUTHOR = 'MH Social Media';
 
-export interface BlogPost {
-  id: string;
-  title: string;
-  slug: string;
-  content: string;
-  seoTitle: string;
-  seoDescription: string;
-  categories: string[];
-  tags: string[];
-  featuredImage: string | null;
-  status: 'Draft' | 'Published';
-  author: string;
-  createdAt: string;
-  updatedAt: string;
-  faqs?: FAQItem[];
-  readTime?: number;
-}
+// Pages under /blog with their own folder; a post with the same address would never open
+const RESERVED_SLUGS = ['erp-or-pos', 'what-is-erp', 'what-is-the-advantage-of-erp', 'why-should-you-invest-in-erp-software'];
 
-export interface BlogFormData {
-  id?: string;
-  title: string;
-  slug: string;
-  content: string;
-  seoTitle: string;
-  seoDescription: string;
-  categories: string[];
-  tags: string[];
-  featuredImage: string | null;
-  status: 'Draft' | 'Published';
-  createdAt?: string;
-  faqs?: FAQItem[];
-  readTime?: number;
-}
+const nameListSchema = z
+  .array(z.string().trim().max(80))
+  .transform((names) => [...new Set(names.filter(Boolean))]);
+
+const blogFormSchema = z.object({
+  id: z.string().optional(),
+  title: z.string().trim().min(1, 'Post title is required.').max(200, 'The title is too long.'),
+  slug: z
+    .string()
+    .transform(toSlug)
+    .refine(Boolean, 'Add a slug in English letters, for example my-first-post.')
+    .refine((slug) => !RESERVED_SLUGS.includes(slug), 'That slug is used by another page. Choose a different one.'),
+  content: z.string(),
+  seoTitle: z.string().trim(),
+  seoDescription: z.string().trim(),
+  categories: nameListSchema,
+  tags: nameListSchema,
+  featuredImage: z.string().nullable(),
+  status: z.enum(['Draft', 'Published']),
+  createdAt: z.string().datetime('Choose a valid date.').optional(),
+  faqs: z
+    .array(z.object({ question: z.string().trim(), answer: z.string().trim() }))
+    .transform((faqs) => faqs.filter((faq) => faq.question && faq.answer))
+    .optional(),
+  readTime: z.number().int().min(1).max(120).optional().catch(undefined),
+});
+
+export type BlogFormData = z.input<typeof blogFormSchema>;
 
 export interface ActionResult {
   success: boolean;
@@ -48,81 +47,86 @@ export interface ActionResult {
   post?: BlogPost;
 }
 
-// Convert from snake_case backend format to frontend format
-function mapBlogResponse(post: any): BlogPost {
-  return {
-    ...post,
-    seoTitle: post.seo_title,
-    seoDescription: post.seo_description,
-    featuredImage: post.featured_image,
-    readTime: post.read_time,
-    createdAt: post.created_at,
-    updatedAt: post.updated_at,
-    categories: post.categories?.map((c: any) => c.name) || [],
-    tags: post.tags?.map((t: any) => t.name) || [],
-    faqs: post.faqs ? JSON.parse(post.faqs) : [],
-    author: 'Admin', // Static for now
-  };
-}
+const toFailure = (error: unknown, fallback: string): ActionResult => {
+  console.error(fallback, error);
+  return { success: false, message: error instanceof Error ? error.message : fallback };
+};
+
+const refreshBlogPages = () => {
+  revalidatePath('/admin', 'layout');
+  revalidatePath('/blog', 'layout');
+};
+
+// Cloned posts share one picture, so remove it only when no post uses it
+const deleteImageIfUnused = async (image: string | null, posts: BlogPost[]) => {
+  if (!isUploadedImage(image) || posts.some((post) => post.featuredImage === image)) return;
+  await deleteBlogImage(image).catch((error) => console.error('Could not delete an old blog image:', error));
+};
 
 export async function saveBlogPost(data: BlogFormData): Promise<ActionResult> {
+  await requireAdmin();
+  const form = blogFormSchema.safeParse(data);
+  if (!form.success) return { success: false, message: form.error.issues[0].message };
+
   try {
-    if (!data.title.trim()) return { success: false, message: 'Post title is required.' };
-    if (!data.slug.trim()) return { success: false, message: 'Post slug is required.' };
-
-    const payload = {
-      title: data.title,
-      slug: data.slug,
-      content: data.content,
-      seo_title: data.seoTitle || null,
-      seo_description: data.seoDescription || null,
-      featured_image: data.featuredImage || null,
-      status: data.status,
-      read_time: data.readTime || 2,
-      faqs: data.faqs ? JSON.stringify(data.faqs) : null,
-      categories: data.categories,
-      tags: data.tags,
-    };
-
-    let post: any;
-    if (data.id) {
-      post = await baseAPI.put(`/blogs/${data.id}`, payload);
-    } else {
-      post = await baseAPI.post('/blogs', payload);
+    const { id, createdAt, featuredImage, ...fields } = form.data;
+    const posts = await getAllPosts();
+    const existingPost = posts.find((post) => post.id === id);
+    if (id && !existingPost) return { success: false, message: 'This post no longer exists.' };
+    if (posts.some((post) => post.slug === fields.slug && post.id !== id)) {
+      return { success: false, message: 'Another post already uses this slug. Choose a different one.' };
     }
 
-    revalidatePath('/admin/blogs');
-    revalidatePath(`/admin/blogs/${post.id}/edit`);
-    revalidatePath(`/blog/${post.slug}`);
+    const now = new Date().toISOString();
+    const post: BlogPost = {
+      ...fields,
+      id: existingPost?.id ?? crypto.randomUUID(),
+      author: existingPost?.author ?? AUTHOR,
+      featuredImage: featuredImage?.startsWith('data:') ? await saveBlogImage(featuredImage) : featuredImage,
+      createdAt: createdAt ?? existingPost?.createdAt ?? now,
+      updatedAt: now,
+    };
+    const updatedPosts = existingPost
+      ? posts.map((current) => (current.id === post.id ? post : current))
+      : [post, ...posts];
+
+    await saveAllPosts(updatedPosts);
+    await addMissingMetadata('categories', post.categories);
+    await addMissingMetadata('tags', post.tags);
+    if (existingPost) await deleteImageIfUnused(existingPost.featuredImage, updatedPosts);
+    refreshBlogPages();
 
     return {
       success: true,
-      message: data.status === 'Published'
-        ? 'Post published successfully!'
-        : 'Draft saved successfully!',
-      post: mapBlogResponse(post),
+      message: post.status === 'Published' ? 'Post published successfully!' : 'Draft saved successfully!',
+      post,
     };
-  } catch (error: any) {
-    console.error('Save blog error:', error);
-    return { success: false, message: error.message || 'An error occurred while saving the post.' };
+  } catch (error) {
+    return toFailure(error, 'An error occurred while saving the post.');
   }
 }
 
 export async function deleteBlogPost(id: string): Promise<ActionResult> {
+  await requireAdmin();
   try {
-    await baseAPI.delete(`/blogs/${id}`);
-    revalidatePath('/admin/blogs');
+    const posts = await getAllPosts();
+    const deletedPost = posts.find((post) => post.id === id);
+    if (!deletedPost) return { success: false, message: 'This post no longer exists.' };
+
+    const remainingPosts = posts.filter((post) => post.id !== id);
+    await saveAllPosts(remainingPosts);
+    await deleteImageIfUnused(deletedPost.featuredImage, remainingPosts);
+    refreshBlogPages();
     return { success: true, message: 'Post deleted successfully.' };
-  } catch (error: any) {
-    console.error('Delete blog error:', error);
-    return { success: false, message: error.message || 'An error occurred while deleting the post.' };
+  } catch (error) {
+    return toFailure(error, 'An error occurred while deleting the post.');
   }
 }
 
+/** Public: used by the blog pages, so it must never return drafts. */
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
   try {
-    const data = await baseAPI.get('/blogs');
-    return data.map(mapBlogResponse);
+    return await getPublishedPosts();
   } catch (error) {
     console.error('Get all posts error:', error);
     return [];
@@ -130,45 +134,36 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
 }
 
 export async function cloneBlogPost(id: string): Promise<ActionResult> {
+  await requireAdmin();
   try {
-    const originalPostRaw = await baseAPI.get(`/blogs/${id}`);
-    if (!originalPostRaw) return { success: false, message: 'Original post not found.' };
+    const posts = await getAllPosts();
+    const original = posts.find((post) => post.id === id);
+    if (!original) return { success: false, message: 'Original post not found.' };
 
-    const originalPost = mapBlogResponse(originalPostRaw);
-    let newSlug = `${originalPost.slug}-copy`;
-    
-    const allPostsRaw = await baseAPI.get('/blogs');
-    const allPosts = allPostsRaw.map(mapBlogResponse);
-    
-    let counter = 1;
-    while (allPosts.some((p: any) => p.slug === newSlug)) {
-      newSlug = `${originalPost.slug}-copy-${counter}`;
-      counter++;
+    let slug = `${original.slug}-copy`;
+    for (let copy = 2; posts.some((post) => post.slug === slug); copy++) {
+      slug = `${original.slug}-copy-${copy}`;
     }
 
-    const cloned = await baseAPI.post('/blogs', {
-      title: `${originalPost.title} (Copy)`,
-      slug: newSlug,
-      content: originalPost.content,
-      seo_title: originalPost.seoTitle ? `${originalPost.seoTitle} (Copy)` : null,
-      seo_description: originalPost.seoDescription || null,
-      featured_image: originalPost.featuredImage || null,
+    const now = new Date().toISOString();
+    const post: BlogPost = {
+      ...original,
+      id: crypto.randomUUID(),
+      title: `${original.title} (Copy)`,
+      slug,
       status: 'Draft',
-      read_time: originalPost.readTime || 2,
-      faqs: originalPost.faqs ? JSON.stringify(originalPost.faqs) : null,
-      categories: originalPost.categories || [],
-      tags: originalPost.tags || [],
-    });
-
-    revalidatePath('/admin/blogs');
-    return { success: true, message: 'Post cloned successfully as Draft.', post: mapBlogResponse(cloned) };
-  } catch (error: any) {
-    console.error('Clone blog error:', error);
-    return { success: false, message: error.message || 'An error occurred while cloning the post.' };
+      createdAt: now,
+      updatedAt: now,
+    };
+    await saveAllPosts([post, ...posts]);
+    refreshBlogPages();
+    return { success: true, message: 'Post cloned successfully as Draft.', post };
+  } catch (error) {
+    return toFailure(error, 'An error occurred while cloning the post.');
   }
 }
 
-export async function reorderBlogPosts(orderedIds: string[]): Promise<ActionResult> {
-  return { success: false, message: 'Reordering is not supported in the SQLite API yet.' };
+export async function reorderBlogPosts(): Promise<ActionResult> {
+  await requireAdmin();
+  return { success: false, message: 'Posts are ordered by date. To move a post, change its date.' };
 }
-

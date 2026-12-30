@@ -1,7 +1,8 @@
 'use client';
-import { useState, ChangeEvent } from 'react';
+import { useState, ChangeEvent, FormEvent } from 'react';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import { sendContactEmail } from '@/lib/emailjs';
 
 export default function Booking() {
   const [formData, setFormData] = useState({
@@ -14,6 +15,7 @@ export default function Booking() {
     budget: '',
     projectDetails: ''
   });
+  const [isSending, setIsSending] = useState(false);
 
   const handleInputChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -25,20 +27,14 @@ export default function Booking() {
     }));
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (isSending) return;
+
+    const form = e.currentTarget;
+    setIsSending(true);
     try {
-      const res = await fetch("/api/booking", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      if (!res.ok) {
-        throw new Error("Failed to send form");
-      }
-
-      const data = await res.json();
-      console.log("✅ Response:", data);
+      await sendContactEmail(formData);
 
       alert("✅ Message sent!");
       setFormData({
@@ -51,9 +47,12 @@ export default function Booking() {
         budget: "",
         projectDetails: "",
       });
+      form.reset(); // clears the uncontrolled terms checkbox
     } catch (err) {
       console.error("❌ Error:", err);
       alert("Something went wrong. Please try again.");
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -69,7 +68,7 @@ export default function Booking() {
                 ✦ CONTACT US
               </span>
               <h2 className="text-4xl md:text-5xl lg:text-[4rem] font-medium leading-[1.1] tracking-tight text-gray-900">
-                Let’s build something<br />that drives growth.
+                Let’s build something{' '}<br />that drives growth.
               </h2>
             </div>
 
@@ -103,7 +102,7 @@ export default function Booking() {
 
             {/* Form */}
             <div className="bg-white">
-              <div className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Full Name & Email */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <input
@@ -187,15 +186,15 @@ export default function Booking() {
                     className="w-full px-4 py-3.5 border border-gray-200 rounded-lg focus:border-black outline-none transition-colors bg-white text-gray-800 cursor-pointer text-sm"
                   >
                     <option value="">Select Your Service*</option>
-                    <option value="custom-software-development">Branding & Design</option>
-                    <option value="web-applications">Meta Ads Marketing</option>
-                    <option value="mobile-app-development">Google Ads Marketing</option>
-                    <option value="e-commerce-solutions">Website Design & Development</option>
-                    <option value="enterprise-software">Search Engine Optimization</option>
-                    <option value="game-development">Social Media Marketing</option>
-                    <option value="software-support">Content Marketing</option>
-                    <option value="e-commerce-solutions">E-commerce Marketing</option>
-                    <option value="email-marketing">Email Marketing</option>
+                    <option value="Branding & Design">Branding & Design</option>
+                    <option value="Meta Ads Marketing">Meta Ads Marketing</option>
+                    <option value="Google Ads Marketing">Google Ads Marketing</option>
+                    <option value="Website Design & Development">Website Design & Development</option>
+                    <option value="Search Engine Optimization">Search Engine Optimization</option>
+                    <option value="Social Media Marketing">Social Media Marketing</option>
+                    <option value="Content Marketing">Content Marketing</option>
+                    <option value="E-commerce Marketing">E-commerce Marketing</option>
+                    <option value="Email Marketing">Email Marketing</option>
                   </select>
                   <select
                     name="budget"
@@ -237,13 +236,16 @@ export default function Booking() {
 
                 {/* Submit Button */}
                 <button
-                  type="button"
-                  onClick={handleSubmit}
-                  className="bg-black text-white py-3 px-8 rounded-full font-medium hover:bg-gray-800 transition-colors duration-200 w-fit text-sm"
+                  type="submit"
+                  disabled={isSending}
+                  className="inline-flex items-center gap-3 bg-[#117C75] text-white pl-6 pr-2 py-2 rounded-full font-medium hover:bg-[#0e6860] transition-colors group w-fit border border-[#117C75] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  Send Message
+                  {isSending ? 'Sending...' : 'Send Message'}
+                  <span className="w-8 h-8 flex items-center justify-center bg-white rounded-full text-black group-hover:bg-[#0e6860] group-hover:text-white transition-colors">
+                    <ArrowUpRight size={18} />
+                  </span>
                 </button>
-              </div>
+              </form>
             </div>
           </div>
 

@@ -83,7 +83,7 @@ const Branding_and_design_Call_to_Action = () => {
 
                     {/* WhatsApp Us */}
                     <Link
-                        href="https://wa.me/971500000000"
+                        href="https://wa.me/971521400224"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group inline-flex items-center gap-3 bg-white/15 hover:bg-[#25D366] text-white font-medium text-sm sm:text-base pl-6 pr-2 py-2.5 rounded-full transition-all duration-300 border border-white/30 hover:border-[#25D366] backdrop-blur-md"
@@ -96,7 +96,7 @@ const Branding_and_design_Call_to_Action = () => {
 
                     {/* Call Us Today */}
                     <Link
-                        href="tel:+971500000000"
+                        href="tel:+971521400224"
                         className="group inline-flex items-center gap-3 bg-white/15 hover:bg-white hover:text-zinc-900 text-white font-medium text-sm sm:text-base pl-6 pr-2 py-2.5 rounded-full transition-all duration-300 border border-white/30 hover:border-white backdrop-blur-md"
                     >
                         Call Us Today

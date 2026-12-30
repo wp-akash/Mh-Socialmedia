@@ -77,7 +77,7 @@ export default function Contact_Webinar() {
               </div>
               <div>
                 <p className="text-sm font-black  tracking-wider">Support Email</p>
-                <p className="text-[#1A1614]/60 font-medium">info@theicthub.com</p>
+                <p className="text-[#1A1614]/60 font-medium">info@mhsocialmedia.ae</p>
               </div>
             </div>
           </div>

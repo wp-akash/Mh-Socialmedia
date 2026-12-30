@@ -9,7 +9,7 @@ function Policy_four() {
             <h4 className="h4 mb-3">13. How to contact us</h4>
             <p className="paragraph">
               Questions, requests, or complaints about this policy:
-              support@theicthub.com
+              info@mhsocialmedia.ae
               <br />
               <b>Address:</b> House no. 8, 2nd Floor, Mohammadia Housing main
               road, Mohammadpur, Dhaka – 1207

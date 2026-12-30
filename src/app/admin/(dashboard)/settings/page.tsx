@@ -34,8 +34,8 @@ const defaultSettings: Settings = {
   fontSize: '16',
   siteTitle: 'The ICT Hub',
   siteTagline: 'Digital Transformation Experts',
-  siteUrl: 'https://theicthub.com',
-  adminEmail: 'admin@theicthub.com',
+  siteUrl: 'https://mhsocialmedia.ae',
+  adminEmail: 'info@mhsocialmedia.ae',
   postsPerPage: '8',
   dateFormat: 'MMM DD, YYYY',
   emailNotifications: true,
@@ -286,12 +286,12 @@ export default function SettingsPage() {
         </div>
         <div className="border-t border-zinc-100 dark:border-zinc-800 pt-5">
           <Field label="Site URL">
-            <Input value={settings.siteUrl} onChange={e => set('siteUrl', e.target.value)} placeholder="https://theicthub.com" />
+            <Input value={settings.siteUrl} onChange={e => set('siteUrl', e.target.value)} placeholder="https://mhsocialmedia.ae" />
           </Field>
         </div>
         <div className="border-t border-zinc-100 dark:border-zinc-800 pt-5">
           <Field label="Admin Email">
-            <Input type="email" value={settings.adminEmail} onChange={e => set('adminEmail', e.target.value)} placeholder="admin@theicthub.com" />
+            <Input type="email" value={settings.adminEmail} onChange={e => set('adminEmail', e.target.value)} placeholder="info@mhsocialmedia.ae" />
           </Field>
         </div>
         <div className="border-t border-zinc-100 dark:border-zinc-800 pt-5">

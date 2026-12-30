@@ -35,7 +35,7 @@ function Policy_three() {
               <li><b>California (CCPA/CPRA):</b> you may have rights to know/access, delete, correct, and to opt-out of certain “sharing” for cross-context behavioural advertising. We do not sell personal information.</li>  
             </ul>
           </div>
-          <p><b>How to exercise your rights:</b> email <b>support@theicthub.com</b>. We’ll verify the request and respond within applicable timeframes. You may use an authorised agent where the law allows.</p>
+          <p><b>How to exercise your rights:</b> email <b>info@mhsocialmedia.ae</b>. We’ll verify the request and respond within applicable timeframes. You may use an authorised agent where the law allows.</p>
         </div>
       </section>
     <section className="bg-white py-6 sm:py-6 md:py-8" id="11">

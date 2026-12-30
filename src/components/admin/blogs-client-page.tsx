@@ -110,9 +110,8 @@ export function BlogsClientPage({ initialPosts, availableCategories }: BlogsClie
     setPosts(updated);
     setDraggedIndex(null);
 
-    const orderedIds = updated.map(p => p.id);
     try {
-      const res = await reorderBlogPosts(orderedIds);
+      const res = await reorderBlogPosts();
       if (res.success) {
         toast.success(res.message);
       } else {

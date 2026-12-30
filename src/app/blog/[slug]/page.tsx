@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import { SITE_URL } from "@/lib/site";
+import { SOCIAL_URLS } from "@/lib/social-links";
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -9,9 +11,15 @@ import { CalendarDays, Clock, User, ArrowRight } from 'lucide-react';
 import ContactButton from '@/components/ContactButton';
 import CallToAction from '../components/Call-to-action';
 
+// Always show the latest saved posts
+export const dynamic = 'force-dynamic';
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
+
+// Social networks and Google need the full address of the picture
+const getAbsoluteUrl = (url: string) => new URL(url, SITE_URL).href;
 
 // Dynamic SEO Metadata
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -21,23 +29,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!post) {
     return {
-      title: 'Blog Post Not Found | The ICT Hub',
+      title: 'Blog Post Not Found | MH Social Media',
       description: 'The requested blog post could not be found.',
     };
   }
 
   return {
-    title: `${post.seoTitle || post.title} | The ICT Hub`,
+    title: `${post.seoTitle || post.title} | MH Social Media`,
     description: post.seoDescription || post.title,
     openGraph: {
       title: post.seoTitle || post.title,
       description: post.seoDescription || post.title,
       type: 'article',
-      url: `https://theicthub.com/blog/${post.slug}`,
+      url: `${SITE_URL}/blog/${post.slug}`,
       publishedTime: post.createdAt,
       modifiedTime: post.updatedAt,
       authors: [post.author],
-      images: post.featuredImage ? [{ url: post.featuredImage, alt: post.title }] : [],
+      images: post.featuredImage ? [{ url: getAbsoluteUrl(post.featuredImage), alt: post.title }] : [],
     },
     twitter: {
       card: 'summary_large_image',
@@ -137,22 +145,22 @@ export default async function BlogPostPage({ params }: PageProps) {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.seoDescription || post.title,
-    image: post.featuredImage || '',
+    image: post.featuredImage ? getAbsoluteUrl(post.featuredImage) : '',
     datePublished: post.createdAt,
     dateModified: post.updatedAt,
     author: {
       '@type': 'Organization',
       name: post.author,
-      url: 'https://theicthub.com',
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',
-      name: 'The ICT Hub',
-      logo: { '@type': 'ImageObject', url: 'https://theicthub.com/logo.png' },
+      name: 'MH Social Media',
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://theicthub.com/blog/${post.slug}`,
+      '@id': `${SITE_URL}/blog/${post.slug}`,
     },
     keywords: post.tags.join(', '),
   };
@@ -189,19 +197,19 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <div>
                     <h4 className="text-[11px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-3">Share Post:</h4>
                     <div className="flex gap-3">
-                      <a href={`https://www.facebook.com/sharer/sharer.php?u=https://theicthub.com/blog/${post.slug}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-900 dark:text-white" title="Share on Facebook">
+                      <a href={`https://www.facebook.com/sharer/sharer.php?u=${SITE_URL}/blog/${post.slug}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-900 dark:text-white" title="Share on Facebook">
                         {/* Facebook Icon */}
                         <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
                       </a>
-                      <a href={`https://twitter.com/intent/tweet?url=https://theicthub.com/blog/${post.slug}&text=${encodeURIComponent(post.title)}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-900 dark:text-white" title="Share on X (Twitter)">
+                      <a href={`https://twitter.com/intent/tweet?url=${SITE_URL}/blog/${post.slug}&text=${encodeURIComponent(post.title)}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-900 dark:text-white" title="Share on X (Twitter)">
                         {/* X (Twitter) Icon */}
                         <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.007 4.126H5.059z" /></svg>
                       </a>
-                      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=https://theicthub.com/blog/${post.slug}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-900 dark:text-white" title="Share on LinkedIn">
+                      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${SITE_URL}/blog/${post.slug}`} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-900 dark:text-white" title="Share on LinkedIn">
                         {/* LinkedIn Icon */}
                         <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
                       </a>
-                      <a href="https://www.instagram.com/theicthub/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-900 dark:text-white" title="Follow on Instagram">
+                      <a href={SOCIAL_URLS.instagram} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-900 dark:text-white" title="Follow on Instagram">
                         {/* Instagram Icon */}
                         <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>
                       </a>

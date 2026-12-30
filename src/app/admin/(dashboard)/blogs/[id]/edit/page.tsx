@@ -1,5 +1,6 @@
 import { BlogEditor } from '@/components/admin/blog-editor';
-import { baseAPI } from '@/lib/api';
+import { getPostById } from '@/lib/blog-store';
+import { getMetadata } from '@/lib/metadata-store';
 import { notFound } from 'next/navigation';
 
 interface EditBlogPostPageProps {
@@ -8,27 +9,18 @@ interface EditBlogPostPageProps {
 
 export async function generateMetadata({ params }: EditBlogPostPageProps) {
   const { id } = await params;
-  const post = await baseAPI.get(`/blogs/${id}`).catch(() => null);
+  const post = await getPostById(id);
   return { title: post ? `Edit: ${post.title} | Admin Portal` : 'Edit Post | Admin Portal' };
 }
 
 export default async function EditBlogPostPage({ params }: EditBlogPostPageProps) {
   const { id } = await params;
-  const post = await baseAPI.get(`/blogs/${id}`).catch(() => null);
+  const post = await getPostById(id);
   
   if (!post) notFound();
 
-  const categories = await baseAPI.get('/categories').catch(() => []);
-  const tags = await baseAPI.get('/tags').catch(() => []);
-
-  const frontendPost = {
-    ...post,
-    seoTitle: post.seo_title,
-    seoDescription: post.seo_description,
-    featuredImage: post.featured_image,
-    createdAt: post.created_at,
-    updatedAt: post.updated_at
-  };
+  const categories = await getMetadata('categories');
+  const tags = await getMetadata('tags');
 
   return (
     <div className="space-y-6">
@@ -38,7 +30,7 @@ export default async function EditBlogPostPage({ params }: EditBlogPostPageProps
           Modify the blog post content, customize meta details, and save your changes.
         </p>
       </div>
-      <BlogEditor initialData={frontendPost} availableCategories={categories} availableTags={tags} />
+      <BlogEditor initialData={post} availableCategories={categories} availableTags={tags} />
     </div>
   );
 }

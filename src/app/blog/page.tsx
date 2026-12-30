@@ -5,6 +5,9 @@ import Blog_two from './components/Blog_two'
 import { getAllBlogPosts } from '@/app/admin/actions/blog'
 import BlogBanner from '@/components/BlogBanner';
 
+// Always show the latest saved posts
+export const dynamic = 'force-dynamic';
+
 export default async function BlogPage() {
   const posts = await getAllBlogPosts();
   const allPublishedPosts = posts.filter(post => post.status === 'Published');

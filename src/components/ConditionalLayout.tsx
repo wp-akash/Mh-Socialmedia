@@ -12,7 +12,7 @@ export default function ConditionalLayout({
   footer: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const isAdmin = pathname.startsWith('/admin');
+  const isAdmin = pathname.startsWith('/admin') || pathname === '/login';
 
   if (isAdmin) {
     return <main>{children}</main>;

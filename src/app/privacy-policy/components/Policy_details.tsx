@@ -9,8 +9,8 @@ function Policy_details() {
             <h4 className="h4 mb-3">1. Who we are & scope</h4>
             <p className="paragraph">
               <b> Controller:</b> The ICT HUB Ltd (Bangladesh)
-              <b>Email:</b> support@theicthub.com
-              <b>Website covered:</b> theicthub.com (and sub-pages we operate)
+              <b>Email:</b> info@mhsocialmedia.ae
+              <b>Website covered:</b> mhsocialmedia.ae (and sub-pages we operate)
             </p>
             <p className="paragraph">
               This policy covers data collected from website visitors &
@@ -33,7 +33,7 @@ function Policy_details() {
                 California), the Middle East, Malaysia, and parts of Africa
               </b>
               .<br />
-              Contact for privacy queries: <b>support@theicthub.com</b>
+              Contact for privacy queries: <b>info@mhsocialmedia.ae</b>
             </p>
           </div>
         </div>

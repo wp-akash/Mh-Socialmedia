@@ -20,7 +20,7 @@ function Web_application_call_to_action() {
               🚀 Get Started Now
             </Link>
             <Link
-              href="tel:+441234567890"
+              href="tel:+971521400224"
               className="inline-block px-8 py-4 border border-white text-white font-medium rounded-lg hover:bg-white hover:text-blue-900 transition"
             >
               📞 Call Us Today

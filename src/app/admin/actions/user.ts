@@ -1,6 +1,7 @@
 'use server';
 
 import { baseAPI } from '@/lib/api';
+import { requireAdmin } from '@/lib/require-admin';
 import { revalidatePath } from 'next/cache';
 
 export interface User {
@@ -28,6 +29,7 @@ export interface UserActionResult {
 }
 
 export async function saveUserAction(data: UserFormData): Promise<UserActionResult> {
+  await requireAdmin();
   try {
     if (!data.name.trim()) return { success: false, message: 'Name is required.' };
     if (!data.email.trim()) return { success: false, message: 'Email is required.' };
@@ -74,6 +76,7 @@ export async function saveUserAction(data: UserFormData): Promise<UserActionResu
 }
 
 export async function deleteUserAction(id: string): Promise<UserActionResult> {
+  await requireAdmin();
   try {
     await baseAPI.delete(`/users/${id}`);
     revalidatePath('/admin/users');
@@ -85,6 +88,7 @@ export async function deleteUserAction(id: string): Promise<UserActionResult> {
 }
 
 export async function getAllUsersAction(): Promise<User[]> {
+  await requireAdmin();
   try {
     return await baseAPI.get('/users');
   } catch (error) {
@@ -94,6 +98,7 @@ export async function getAllUsersAction(): Promise<User[]> {
 }
 
 export async function changeUserPasswordAction(id: string, newPassword: string): Promise<UserActionResult> {
+  await requireAdmin();
   try {
     if (!newPassword || !newPassword.trim()) {
       return { success: false, message: 'New password is required.' };

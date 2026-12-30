@@ -1,57 +1,50 @@
 'use server';
 
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
-import { baseAPI } from '@/lib/api';
+import { AuthError } from 'next-auth';
+import { auth, isAdminSession, isLoginConfigured, signIn, signOut } from '@/auth';
+import { getSafeCallbackUrl, loginSchema } from '@/lib/login-schema';
 
-export async function loginAction(prevState: any, formData: FormData) {
-  const email = formData.get('email') as string;
-  const password = formData.get('password') as string;
+export type LoginState = { error: string; email: string } | undefined;
 
-  if (!email || !password) {
-    return { error: 'Email and password are required' };
+export async function loginAction(_prevState: LoginState, formData: FormData): Promise<LoginState> {
+  const email = String(formData.get('email') ?? '');
+  const parsed = loginSchema.safeParse({ email, password: formData.get('password') });
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0].message, email };
+  }
+
+  // Without this, Auth.js sends the visitor to a raw JSON error page
+  if (!isLoginConfigured()) {
+    return {
+      error: 'Login is not set up yet. Run "npm run admin:create", then restart the site.',
+      email,
+    };
   }
 
   try {
-    console.log(`[Next.js Server Action] Calling backend API via baseAPI for login: ${email}`);
-    const user = await baseAPI.post('/login', { email, password });
-    
-    if (user.role !== 'Admin') {
-      return { error: 'Access denied. Admin role required.' };
-    }
-
-    // Set actual user ID as token for now
-    const cookieStore = await cookies();
-    cookieStore.set('auth-token', user.id, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
-      maxAge: 60 * 60 * 24, // 1 day
+    await signIn('credentials', {
+      ...parsed.data,
+      redirectTo: getSafeCallbackUrl(formData.get('callbackUrl')),
     });
-  } catch(e: any) {
-    return { error: e.message || 'Invalid credentials or user is inactive' };
+  } catch (error) {
+    if (error instanceof AuthError) {
+      return {
+        error:
+          error.type === 'CredentialsSignin'
+            ? 'Invalid email or password.'
+            : 'Login is unavailable right now. Please try again later.',
+        email,
+      };
+    }
+    throw error; // a successful signIn redirects by throwing
   }
-
-  // Redirect to dashboard
-  redirect('/admin/dashboard');
 }
 
 export async function logoutAction() {
-  const cookieStore = await cookies();
-  cookieStore.delete('auth-token');
-  redirect('/admin/login');
+  await signOut({ redirectTo: '/login' });
 }
 
 export async function getCurrentUser() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('auth-token')?.value;
-  if (!token) return null;
-  
-  try {
-    const user = await baseAPI.get(`/users/${token}`);
-    return user || null;
-  } catch (error) {
-    return null;
-  }
+  const session = await auth();
+  return isAdminSession(session) ? session!.user : null;
 }

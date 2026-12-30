@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export default function ContactSection() {
   return (
@@ -24,7 +25,7 @@ export default function ContactSection() {
             </p>
 
             <a
-              href="mailto:info@theicthub.com"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="group flex items-center gap-4"
             >
               <span className="w-9 h-9 flex items-center justify-center rounded-full border border-white/20 group-hover:border-white/40 transition">
@@ -32,7 +33,7 @@ export default function ContactSection() {
               </span>
 
               <span className="secondary_header font-light group-hover:opacity-70 transition">
-                info@mhsocialmedia.ae
+                {CONTACT_EMAIL}
               </span>
             </a>
           </div>
